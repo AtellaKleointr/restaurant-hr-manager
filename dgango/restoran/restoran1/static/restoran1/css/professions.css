@@ -1,0 +1,224 @@
+/* ============================================
+   СТИЛИ ДЛЯ ПРОФЕССИЙ (ТЕГОВ)
+   ============================================ */
+
+/* Блок профессий в сайдбаре */
+.professions-sidebar {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.professions-sidebar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+/* Заголовок блока */
+.professions-sidebar h3 {
+    color: #E53935;
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #FFD700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.professions-sidebar h3 i {
+    font-size: 18px;
+    color: #FFD700;
+}
+
+/* Список профессий */
+.professions-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.professions-list li {
+    margin-bottom: 8px;
+}
+
+/* Ссылка на профессию */
+.profession-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background: #f8f8f8;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+}
+
+.profession-link:hover {
+    background: #FFF9C4;
+    transform: translateX(5px);
+    border-left-color: #FFD700;
+}
+
+/* Количество сотрудников */
+.profession-link .count {
+    background: #FF6B6B;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.profession-link:hover .count {
+    background: #E53935;
+    transform: scale(1.05);
+}
+
+/* Активная профессия (текущая) */
+.profession-link.active {
+    background: #FF6B6B;
+    color: white;
+}
+
+.profession-link.active .count {
+    background: white;
+    color: #FF6B6B;
+}
+
+/* ============================================
+   СТИЛИ ДЛЯ СТРАНИЦЫ ПРОФЕССИЙ
+   ============================================ */
+
+/* Заголовок страницы профессии */
+.profession-header {
+    background: linear-gradient(135deg, #FFF9C4 0%, #FFEBEE 100%);
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.profession-header h1 {
+    color: #E53935;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.profession-header h1 i {
+    margin-right: 10px;
+    color: #FFD700;
+}
+
+.profession-header p {
+    color: #666;
+    font-size: 16px;
+}
+
+.profession-count {
+    display: inline-block;
+    background: #FF6B6B;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 25px;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+/* Кнопка назад */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+    padding: 8px 20px;
+    background: white;
+    color: #E53935;
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 14px;
+    transition: all 0.3s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.back-link:hover {
+    background: #FFD700;
+    transform: translateX(-5px);
+}
+
+/* ============================================
+   СТИЛИ ДЛЯ ТЕГОВ В КАРТОЧКЕ СОТРУДНИКА
+   ============================================ */
+
+/* Контейнер тегов сотрудника */
+.employee-tags {
+    margin: 15px 0;
+    padding: 10px 0;
+    border-top: 1px solid #f0f0f0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.employee-tags-title {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.employee-tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.employee-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    background: #f0f0f0;
+    color: #555;
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 11px;
+    transition: all 0.3s;
+}
+
+.employee-tag:hover {
+    background: #FFD700;
+    transform: translateY(-2px);
+    color: #333;
+}
+
+/* ============================================
+   АДАПТИВНОСТЬ
+   ============================================ */
+
+@media (max-width: 768px) {
+    .professions-sidebar {
+        padding: 15px;
+    }
+
+    .profession-link {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .profession-header {
+        padding: 20px;
+    }
+
+    .profession-header h1 {
+        font-size: 22px;
+    }
+}

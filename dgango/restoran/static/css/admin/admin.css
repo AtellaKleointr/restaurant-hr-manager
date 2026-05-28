@@ -1,0 +1,406 @@
+/* admin_custom.css - Современная темная тема с красными и желтыми акцентами */
+
+:root {
+    --bg-dark: #1a1a1a;
+    --bg-card: #242424;
+    --bg-hover: #2d2d2d;
+    --border: #333333;
+    --text-primary: #e0e0e0;
+    --text-secondary: #a0a0a0;
+    --red-primary: #FF3B3B;
+    --red-dark: #CC2A2A;
+    --yellow-primary: #FFD700;
+    --yellow-dark: #CCA800;
+    --yellow-light: #FFF9C4;
+}
+
+/* ОСНОВНОЙ ФОН - ТЕМНЫЙ */
+body {
+    background: var(--bg-dark) !important;
+    font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    color: var(--text-primary) !important;
+}
+
+#container {
+    background: var(--bg-dark) !important;
+}
+
+/* ШАПКА - ТЕМНО-КРАСНЫЙ ГРАДИЕНТ */
+#header {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%) !important;
+    border-bottom: 3px solid var(--red-primary) !important;
+    padding: 12px 25px !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3) !important;
+}
+
+#header a:link, #header a:visited {
+    color: var(--yellow-primary) !important;
+    font-weight: 500 !important;
+}
+
+#header a:hover {
+    color: var(--red-primary) !important;
+}
+
+#branding h1 {
+    color: var(--yellow-primary) !important;
+    font-size: 24px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.5px !important;
+}
+
+/* ХЛЕБНЫЕ КРОШКИ */
+div.breadcrumbs {
+    background: var(--bg-card) !important;
+    color: var(--yellow-primary) !important;
+    padding: 12px 25px !important;
+    border-bottom: 1px solid var(--border) !important;
+    font-size: 14px !important;
+}
+
+div.breadcrumbs a {
+    color: var(--red-primary) !important;
+}
+
+div.breadcrumbs a:hover {
+    color: var(--yellow-primary) !important;
+}
+
+/* ОСНОВНОЙ КОНТЕНТ */
+#content {
+    background: transparent !important;
+    padding: 20px !important;
+    margin: 20px !important;
+}
+
+/* КАРТОЧКИ И МОДУЛИ */
+.module {
+    background: var(--bg-card) !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    border: 1px solid var(--border) !important;
+    margin-bottom: 20px !important;
+}
+
+.module h2, .module caption, .inline-group h2 {
+    background: linear-gradient(90deg, var(--red-dark) 0%, var(--bg-card) 100%) !important;
+    color: var(--yellow-primary) !important;
+    border: none !important;
+    padding: 14px 20px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+}
+
+/* ТАБЛИЦЫ */
+#result_list {
+    width: 100% !important;
+    background: var(--bg-card) !important;
+    border-collapse: collapse !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important;
+}
+
+#result_list thead th {
+    background: #2a2a2a !important;
+    color: var(--yellow-primary) !important;
+    padding: 14px 12px !important;
+    font-weight: 600 !important;
+    text-align: left !important;
+    border-bottom: 2px solid var(--red-primary) !important;
+    font-size: 14px !important;
+}
+
+#result_list tbody tr {
+    background: var(--bg-card) !important;
+    border-bottom: 1px solid var(--border) !important;
+    transition: all 0.2s ease !important;
+}
+
+#result_list tbody tr:hover {
+    background: var(--bg-hover) !important;
+    transform: scale(1.01) !important;
+}
+
+#result_list tbody td {
+    padding: 12px 12px !important;
+    color: var(--text-primary) !important;
+    vertical-align: middle !important;
+    font-size: 14px !important;
+}
+
+/* ЧЕКБОКСЫ */
+.action-checkbox-column input {
+    transform: scale(1.1) !important;
+    accent-color: var(--red-primary) !important;
+}
+
+/* БОКОВАЯ ПАНЕЛЬ ФИЛЬТРОВ */
+#changelist-filter {
+    background: var(--bg-card) !important;
+    border-radius: 16px !important;
+    border: 1px solid var(--border) !important;
+    overflow: hidden !important;
+}
+
+#changelist-filter h2 {
+    background: #2a2a2a !important;
+    color: var(--yellow-primary) !important;
+    margin: 0 !important;
+    padding: 14px 16px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    border-bottom: 1px solid var(--border) !important;
+}
+
+#changelist-filter h3 {
+    background: var(--bg-card) !important;
+    color: var(--text-secondary) !important;
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    border-bottom: 1px solid var(--border) !important;
+}
+
+#changelist-filter ul {
+    padding: 8px 0 !important;
+    margin: 0 !important;
+}
+
+#changelist-filter li {
+    padding: 6px 16px !important;
+}
+
+#changelist-filter li a {
+    color: var(--text-secondary) !important;
+    text-decoration: none !important;
+    font-size: 13px !important;
+    transition: color 0.2s !important;
+}
+
+#changelist-filter li a:hover {
+    color: var(--yellow-primary) !important;
+}
+
+#changelist-filter li.selected {
+    background: rgba(255, 59, 59, 0.1) !important;
+    border-left: 3px solid var(--red-primary) !important;
+}
+
+#changelist-filter li.selected a {
+    color: var(--red-primary) !important;
+    font-weight: 600 !important;
+}
+
+/* КНОПКИ */
+.submit-row {
+    background: transparent !important;
+    padding: 15px 0 !important;
+    border: none !important;
+}
+
+.submit-row input.default {
+    background: linear-gradient(135deg, var(--red-primary) 0%, var(--red-dark) 100%) !important;
+    color: white !important;
+    border: none !important;
+    padding: 10px 24px !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: all 0.3s !important;
+}
+
+.submit-row input.default:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(255, 59, 59, 0.3) !important;
+}
+
+.submit-row input {
+    background: #333 !important;
+    color: var(--text-primary) !important;
+    border: none !important;
+    padding: 10px 20px !important;
+    border-radius: 10px !important;
+    cursor: pointer !important;
+    transition: all 0.3s !important;
+}
+
+.submit-row input:hover {
+    background: #404040 !important;
+}
+
+.button, input[type=submit], input[type=button], a.button {
+    background: linear-gradient(135deg, var(--red-primary) 0%, var(--red-dark) 100%) !important;
+    color: white !important;
+    border: none !important;
+    padding: 8px 18px !important;
+    border-radius: 10px !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    transition: all 0.3s !important;
+}
+
+.button:hover, input[type=submit]:hover, input[type=button]:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(255, 59, 59, 0.3) !important;
+}
+
+/* ССЫЛКИ */
+a:link, a:visited {
+    color: var(--red-primary) !important;
+    text-decoration: none !important;
+    transition: color 0.2s !important;
+}
+
+a:hover {
+    color: var(--yellow-primary) !important;
+}
+
+/* ПАГИНАЦИЯ */
+.paginator {
+    background: var(--bg-card) !important;
+    padding: 15px 20px !important;
+    margin-top: 20px !important;
+    border-radius: 16px !important;
+    border: 1px solid var(--border) !important;
+}
+
+.paginator a {
+    background: #333 !important;
+    color: var(--text-primary) !important;
+    padding: 6px 12px !important;
+    border-radius: 8px !important;
+    margin: 0 3px !important;
+    transition: all 0.2s !important;
+}
+
+.paginator a:hover {
+    background: var(--red-primary) !important;
+    color: white !important;
+}
+
+.paginator .this-page {
+    background: var(--red-primary) !important;
+    color: white !important;
+    padding: 6px 12px !important;
+    border-radius: 8px !important;
+}
+
+/* ФОРМЫ */
+.form-row {
+    background: var(--bg-card) !important;
+    border-bottom: 1px solid var(--border) !important;
+    padding: 15px 0 !important;
+}
+
+.aligned label {
+    color: var(--yellow-primary) !important;
+    font-weight: 500 !important;
+}
+
+/* ПОЛЯ ВВОДА */
+input, textarea, select {
+    background: #2a2a2a !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 10px !important;
+    padding: 10px 14px !important;
+    color: var(--text-primary) !important;
+    transition: all 0.2s !important;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--red-primary) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(255, 59, 59, 0.2) !important;
+}
+
+/* СООБЩЕНИЯ */
+.success {
+    background: rgba(46, 125, 50, 0.15) !important;
+    color: #66BB6A !important;
+    padding: 12px 16px !important;
+    border-radius: 12px !important;
+    border-left: 4px solid #4CAF50 !important;
+}
+
+.errornote {
+    background: rgba(198, 40, 40, 0.15) !important;
+    color: #EF5350 !important;
+    padding: 12px 16px !important;
+    border-radius: 12px !important;
+    border-left: 4px solid #F44336 !important;
+}
+
+.warning {
+    background: rgba(239, 108, 0, 0.15) !important;
+    color: #FFA726 !important;
+    padding: 12px 16px !important;
+    border-radius: 12px !important;
+    border-left: 4px solid #FF9800 !important;
+}
+
+/* КНОПКА "ДОБАВИТЬ" */
+.addlink {
+    background: linear-gradient(135deg, var(--red-primary) 0%, var(--red-dark) 100%) !important;
+    color: white !important;
+    padding: 8px 16px !important;
+    border-radius: 10px !important;
+    font-weight: 500 !important;
+}
+
+.addlink:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(255, 59, 59, 0.3) !important;
+}
+
+/* ПОИСК */
+#searchbar {
+    background: #2a2a2a !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 30px !important;
+    padding: 10px 18px !important;
+    color: var(--text-primary) !important;
+}
+
+#searchbar:focus {
+    border-color: var(--red-primary) !important;
+    box-shadow: 0 0 0 3px rgba(255, 59, 59, 0.2) !important;
+}
+
+/* СЧЕТЧИКИ */
+#changelist-stats {
+    background: rgba(255, 215, 0, 0.1) !important;
+    padding: 12px 16px !important;
+    border-radius: 12px !important;
+    margin-bottom: 20px !important;
+    border: 1px solid rgba(255, 215, 0, 0.2) !important;
+    color: var(--yellow-primary) !important;
+}
+
+/* ФУТЕР */
+#footer {
+    background: var(--bg-dark) !important;
+    border-top: 1px solid var(--border) !important;
+    color: var(--text-secondary) !important;
+    padding: 15px !important;
+}
+
+/* ПРОКРУТКА */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--red-primary);
+}

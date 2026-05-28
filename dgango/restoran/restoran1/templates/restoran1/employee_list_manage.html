@@ -1,0 +1,228 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'restoran1/css/employees.css' %}">
+{% endblock %}
+
+{% block content %}
+<main>
+    <section class="page-header">
+        <h1><i class="fas fa-user-cog"></i> Управление сотрудниками</h1>
+        <p>Изменение статуса и удаление сотрудников</p>
+    </section>
+
+    <!-- ФОРМА ПОИСКА -->
+    <form method="get" action="" class="search-form">
+        <input type="text" name="q" placeholder="Поиск по имени или фамилии..." value="{{ search_query }}">
+        <button type="submit"><i class="fas fa-search"></i> Найти</button>
+        {% if search_query %}
+            <a href="{% url 'employee_list_manage' %}" class="reset-btn">Сбросить</a>
+        {% endif %}
+    </form>
+
+    <!-- СПИСОК СОТРУДНИКОВ -->
+    <div class="employees-list">
+        {% for emp in employees %}  <!-- ← ИСПРАВЛЕНО: employees, а не employee -->
+        <div class="manage-card">
+            <div class="manage-card-header">
+                <div class="employee-avatar">
+                    {{ emp.avatar|default:emp.name|first }}{{ emp.surname|first }}
+                </div>
+                <div class="employee-info">
+                    <h3>{{ emp.name }} {{ emp.surname }}</h3>
+                    <p class="employee-position">{{ emp.job_title }}</p>
+                    <p class="employee-contact"><i class="fas fa-phone"></i> {{ emp.contact }}</p>
+                </div>
+                <div class="status-badge
+                    {% if emp.stat.name == 'Активен' %}status-active
+                    {% elif emp.stat.name == 'В отпуске' %}status-vacation
+                    {% elif emp.stat.name == 'Больничный' %}status-sick
+                    {% else %}status-inactive{% endif %}">
+                    {{ emp.stat.name }}
+                </div>
+            </div>
+            <div class="manage-card-actions">
+                <!-- ФОРМА ИЗМЕНЕНИЯ СТАТУСА -->
+                <form method="post" action="{% url 'change_employee_status' emp.id %}" class="status-form">
+                    {% csrf_token %}
+                    <select name="status_id" class="status-select">
+                        <option value="1" {% if emp.stat.id == 1 %}selected{% endif %}>Активен</option>
+                        <option value="2" {% if emp.stat.id == 2 %}selected{% endif %}>В отпуске</option>
+                        <option value="3" {% if emp.stat.id == 3 %}selected{% endif %}>Больничный</option>
+                        <option value="4" {% if emp.stat.id == 4 %}selected{% endif %}>Уволен</option>
+                    </select>
+                    <button type="submit" class="btn-change">Изменить</button>
+                </form>
+
+                <!-- ФОРМА УДАЛЕНИЯ -->
+                <form method="post" action="{% url 'delete_employee' emp.id %}"
+                      class="delete-form"
+                      onsubmit="return confirm('Удалить сотрудника {{ emp.name }} {{ emp.surname }}?');">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-delete">
+                        <i class="fas fa-trash"></i> Удалить
+                    </button>
+                </form>
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-state">
+            <i class="fas fa-users-slash"></i>
+            <p>Сотрудники не найдены</p>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+
+<style>
+.manage-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.manage-card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0f0f0;
+    flex-wrap: wrap;
+}
+
+.employee-avatar {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #FF6B6B 0%, #E53935 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+}
+
+.employee-info {
+    flex: 1;
+}
+
+.employee-info h3 {
+    margin: 0 0 5px 0;
+    color: #333;
+}
+
+.employee-position {
+    color: #FF6B6B;
+    font-size: 12px;
+    margin: 0;
+}
+
+.employee-contact {
+    color: #999;
+    font-size: 11px;
+    margin: 3px 0 0 0;
+}
+
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-active { background: #E8F5E9; color: #2E7D32; }
+.status-vacation { background: #FFF3E0; color: #EF6C00; }
+.status-sick { background: #F3E5F5; color: #9C27B0; }
+.status-inactive { background: #FFEBEE; color: #C62828; }
+
+.manage-card-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.status-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex: 1;
+}
+
+.status-select {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+}
+
+.btn-change {
+    padding: 8px 16px;
+    background: #FF6B6B;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-change:hover {
+    background: #E53935;
+}
+
+.btn-delete {
+    padding: 8px 16px;
+    background: #FFEBEE;
+    color: #C62828;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-delete:hover {
+    background: #FFCDD2;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.search-form input {
+    flex: 1;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.reset-btn {
+    padding: 10px 20px;
+    background: #f0f0f0;
+    color: #666;
+    text-decoration: none;
+    border-radius: 10px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 50px;
+    background: white;
+    border-radius: 16px;
+}
+
+.empty-state i {
+    font-size: 48px;
+    color: #ccc;
+}
+</style>
+{% endblock %}

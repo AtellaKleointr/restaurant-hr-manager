@@ -1,0 +1,157 @@
+/* restoran1/static/restoran1/css/employees.css */
+
+/* Стили для фильтра по статусам */
+.status-filter-section {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.filter-title {
+    font-weight: bold;
+    color: #E53935;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.filter-title i {
+    margin-right: 8px;
+}
+
+.status-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.status-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    background: #f0f0f0;
+    color: #333;
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.status-btn:hover {
+    background: #FFD700;
+    transform: translateY(-2px);
+}
+
+.status-btn.active {
+    background: #FF6B6B;
+    color: white;
+}
+
+/* Стили для формы поиска */
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.search-form input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-form input:focus {
+    border-color: #FF6B6B;
+}
+
+.search-form button {
+    padding: 12px 25px;
+    background: #FF6B6B;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.search-form button:hover {
+    background: #E53935;
+}
+
+.reset-btn {
+    padding: 12px 20px;
+    background: #f0f0f0;
+    color: #666;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: background 0.3s;
+}
+
+.reset-btn:hover {
+    background: #ddd;
+}
+
+.search-results-info {
+    background: #FFF9C4;
+    padding: 10px 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    color: #E53935;
+    font-size: 14px;
+}
+
+/* Индикатор статуса на карточке */
+.employee-card-header {
+    position: relative;
+}
+
+.employee-status-indicator {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid white;
+}
+
+.employee-status-text {
+    font-size: 12px;
+    margin: 8px 0;
+    padding: 4px 8px;
+    background: #f5f5f5;
+    border-radius: 15px;
+    display: inline-block;
+}
+
+.employee-status-text i {
+    margin-right: 5px;
+}
+
+/* Пустое состояние */
+.empty-state {
+    text-align: center;
+    padding: 50px;
+    background: white;
+    border-radius: 15px;
+    grid-column: 1/-1;
+}
+
+.empty-state i {
+    font-size: 48px;
+    color: #ccc;
+    margin-bottom: 15px;
+}
+
+.empty-state p {
+    color: #999;
+}

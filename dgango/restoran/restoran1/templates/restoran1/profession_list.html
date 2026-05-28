@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<main>
+    <section class="page-header">
+        <h1><i class="fas fa-tag"></i> Профессия: {{ profession.name }}</h1>
+        <p>Сотрудники работающие по данной специальности</p>
+        <a href="{% url 'employees' %}" class="back-link">← Назад ко всем сотрудникам</a>
+    </section>
+
+    {% if employees %}
+    <section class="employees-container">
+        <div class="employees-grid">
+            {% for emp in employees %}
+            <div class="employee-card">
+                <div class="employee-card-header">
+                    <div class="employee-avatar large">{{ emp.avatar|default:emp.name|first }}{{ emp.surname|first }}</div>
+                </div>
+                <div class="employee-card-body">
+                    <h3>{{ emp.name }} {{ emp.surname }}</h3>
+                    <p class="employee-position">{{ emp.job_title }}</p>
+                    <p class="employee-contact"><i class="fas fa-phone"></i> {{ emp.contact }}</p>
+                    <p class="employee-contact"><i class="fas fa-envelope"></i> {{ emp.email }}</p>
+                    <div class="employee-stats">
+                        <div class="stat">
+                            <span class="stat-value">{{ emp.change|default:"0" }}</span>
+                            <span class="stat-label">смены</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">{{ emp.attendance|default:"0%" }}</span>
+                            <span class="stat-label">посещаемость</span>
+                        </div>
+                    </div>
+                    <a href="{{ emp.get_absolute_url }}" class="btn-detail">
+                        <i class="fas fa-eye"></i> Подробнее
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-users-slash"></i>
+        <p>Нет сотрудников с профессией "{{ profession.name }}"</p>
+    </div>
+    {% endif %}
+</main>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+                    <div class="employee-card-header">
+                        <div class="employee-avatar large">{{post.admin}}</div>
+                        <div class="employee-status active"></div>
+                    </div>
+                    <div class="employee-card-body">
+                        <h3>{{post.name}} {{post.surname}}</h3>
+                        <p class="employee-position">{{post.job_title}}</p>
+                        <p class="employee-contact"><i class="fas fa-phone"></i> {{post.contact}}</p>
+                        <p class="employee-contact"><i class="fas fa-envelope"></i> {{post.email}}</p>
+                        <div class="employee-stats">
+                            <div class="stat">
+                                <span class="stat-value">{{post.change}}</span>
+                                <span class="stat-label">смены</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">{{post.attendance}}</span>
+                                <span class="stat-label">посещаемость</span>
+                            </div>
+                        </div>
+                    </div>
+
+{% if post.photo %}
+<p ><img class="img-article-left"
+src="{{post.photo.url}}"></p>
+{% endif %}
+
+{{post.job_title|linebreaks}}
+{% endblock %}

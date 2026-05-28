@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block content %}
+<main>
+    <section class="page-header">
+        <h1><i class="fas fa-user-plus"></i> {{ title }}</h1>
+        <p>Заполните информацию о новом сотруднике</p>
+    </section>
+
+    <section class="form-container">
+        <form method="post" action="{% url 'addemp' %}" class="employee-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+            <div class="alert alert-error">
+                {{ form.non_field_errors }}
+            </div>
+            {% endif %}
+
+            <div class="form-grid">
+                {% for field in form %}
+                    {% if field.name != 'stat' and field.name != 'professions' %}
+                        <div class="form-group {% if field.errors %}has-error{% endif %}">
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                                {% if field.field.required %}*{% endif %}
+                            </label>
+                            {{ field }}
+                            {% if field.help_text %}
+                                <small class="help-text">{{ field.help_text }}</small>
+                            {% endif %}
+                            {% if field.errors %}
+                                <div class="field-error">
+                                    {% for error in field.errors %}
+                                        <span>{{ error }}</span>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+
+                <!-- Поле статус (с пустым значением) -->
+                <div class="form-group">
+                    <label>Статус</label>
+                    <select name="stat" class="form-control">
+                        <option value="">Не выбран</option>
+                        {% for choice in form.stat.field.queryset %}
+                            <option value="{{ choice.id }}" {% if form.stat.value|stringformat:"s" == choice.id|stringformat:"s" %}selected{% endif %}>
+                                {{ choice.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Поле профессии (множественный выбор) -->
+                <div class="form-group">
+                    <label>Профессии</label>
+                    <select name="professions" multiple class="form-control" size="5">
+                        {% for profession in form.professions.field.queryset %}
+                            <option value="{{ profession.id }}"
+                                {% if profession.id in form.professions.value %}selected{% endif %}>
+                                {{ profession.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                    <small class="help-text">Можно выбрать несколько (Ctrl+клик)</small>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-save"></i> Сохранить
+                </button>
+                <a href="{% url 'employees' %}" class="btn-secondary">
+                    <i class="fas fa-times"></i> Отмена
+                </a>
+            </div>
+        </form>
+    </section>
+</main>
+{% endblock %}

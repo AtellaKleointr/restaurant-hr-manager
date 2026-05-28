@@ -1,0 +1,45 @@
+<!-- restoran1/templates/restoran1/about.html -->
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<main>
+    <section class="page-header">
+        <h1><i class="fas fa-cloud-upload-alt"></i> Загрузка файлов</h1>
+        <p>Загрузите ваш файл</p>
+    </section>
+
+    <section class="form-container">
+        <form method="post" enctype="multipart/form-data" action="{% url 'about' %}">
+            {% csrf_token %}
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="form-group">
+                <label for="{{ form.file.id_for_label }}">{{ form.file.label }}</label>
+                {{ form.file }}
+                <small class="help-text">Поддерживаемые форматы: изображения, PDF, DOC</small>
+                {% if form.file.errors %}
+                    <div class="field-error">
+                        {% for error in form.file.errors %}
+                            <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-upload"></i> Загрузить
+                </button>
+            </div>
+        </form>
+    </section>
+</main>
+{% endblock %}

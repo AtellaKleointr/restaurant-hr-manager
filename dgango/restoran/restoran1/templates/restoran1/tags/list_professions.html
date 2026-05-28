@@ -1,0 +1,16 @@
+<!-- restoran1/templates/restoran1/list_professions.html -->
+{% if professions %}
+<div class="professions-sidebar">
+    <h3><i class="fas fa-briefcase"></i> Профессии:</h3>
+    <ul class="professions-list">
+        {% for prof in professions %}
+        <li>
+            <a href="{% url 'profession' prof_slug=prof.slug %}" class="profession-link">
+                {{ prof.name }}
+                <span class="count">({{ prof.employees.count }})</span>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}

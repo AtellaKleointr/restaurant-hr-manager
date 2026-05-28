@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+{% load static %}
+{% load restoran_tags %}
+<html lang="en">
+<head>
+    <link type="text/css" href="{% static 'restoran1/css/style.css' %}" rel="stylesheet" />
+    <link rel="stylesheet" href="{% static 'restoran1/css/professions.css' %}">
+    <link rel="stylesheet" href="{% static 'restoran1/css/employees.css' %}">
+    <link rel="stylesheet" href="{% static 'restoran1/css/addemp.css' %}">
+    <link rel="stylesheet" href="{% static 'restoran1/css/gallery.css' %}">
+    <link rel="stylesheet" href="{% static 'restoran1/css/menu.css' %}">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <span>ERV Restauran</span>
+            </div>
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-btn">
+                <i class="fas fa-bars"></i>
+            </label>
+            <ul class="nav-menu">
+                <li><a href="{% url 'home' %}"><i class="fas fa-home"></i> Главная</a></li>
+                <li><a href="{% url 'schedule' %}"><i class="fas fa-calendar-alt"></i> График</a></li>
+                <li><a href="{% url 'employees' %}"><i class="fas fa-users"></i> Сотрудники</a></li>
+                {% if perms.restoran1.add_employee %}
+                <li><a href="{% url 'addemp' %}"><i class="fas fa-users"></i> Добавить сотрудника</a>
+                    {% endif %}
+                    {% if perms.restoran1.can_change_status or perms.restoran1.can_delete_employee %}
+                        <li><a href="{% url 'employee_list_manage' %}"><i class="fas fa-cog"></i> Управление</a></li>
+                    {% endif %}
+                </ul>
+
+            </ul>
+             <div class="auth-menu">
+                {% if user.is_authenticated %}
+                <div class="auth-menu">
+                    <a href="{% url 'users:profile' user.pk %}" class="username-link">
+                        <i class="fas fa-user-circle"></i> {{ user.username }}
+                    </a>
+                    <form method="post" action="{% url 'users:logout' %}" style="display: inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="logout-btn">Выйти</button>
+                    </form>
+                </div>
+                {% else %}
+                <div class="auth-menu">
+                    <a href="{% url 'users:login' %}" class="login-btn">Войти</a>
+                    <a href="{% url 'users:register' %}" class="register-btn">Регистрация</a>
+                </div>
+                {% endif %}
+
+    </div>
+
+        </nav>
+    </header>
+{% block content %} {% endblock %}
+ <div class="test-block">
+        <h2>Мотивационная цитата</h2>
+        <p>{% get_motivation_quote %}</p>
+ </div>
+    <div class="test-block">
+        <h2>Совет дня</h2>
+        <p>{% tip_of_the_day %}</p>
+ </div>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>ERV Restauran Manager</h3>
+                <p>Профессиональное решение для управления персоналом в ресторанном бизнесе</p>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+                <p><i class="fas fa-envelope"></i> info@restaurant.ru</p>
+                <ul><li><a href="{% url 'about' %}">Файлы</a></li></ul>
+            </div>
+            <div class="footer-section">
+
+                <h3>Быстрые ссылки</h3>
+
+                <ul>
+                    <li><a href="{% url 'home' %}">Главная</a></li>
+                    <li><a href="{% url 'schedule' %}">График смен</a></li>
+                    <li><a href="{% url 'employees' %}">Сотрудники</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ERV Restauran. Михайлова Т 831-74.</p>
+        </div>
+    </footer>
+</body>
+</html>

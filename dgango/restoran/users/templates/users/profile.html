@@ -1,0 +1,505 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-card">
+        <div class="profile-header">
+            <div class="profile-avatar">
+                {% if user.profile.photo %}
+                    <img src="{{ user.profile.photo.url }}" alt="Фото" class="avatar-img">
+                {% else %}
+                    <div class="avatar-placeholder">
+                        {{ user.username|first|upper }}
+                    </div>
+                {% endif %}
+            </div>
+            <h2>{{ user.username }}</h2>
+            <p class="profile-role">
+                {% if user.is_superuser %}
+                    <i class="fas fa-crown"></i> Администратор
+                {% else %}
+                    <i class="fas fa-user"></i> Пользователь
+                {% endif %}
+            </p>
+        </div>
+
+        <form method="post" enctype="multipart/form-data" class="profile-form">
+            {% csrf_token %}
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        <i class="fas fa-info-circle"></i> {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            {% if form.errors %}
+                <div class="alert alert-error">
+                    <i class="fas fa-exclamation-circle"></i> Пожалуйста, исправьте ошибки в форме.
+                </div>
+            {% endif %}
+
+            <div class="form-group">
+                <label for="{{ form.username.id_for_label }}">
+                    <i class="fas fa-user"></i> Логин
+                </label>
+                {{ form.username }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.email.id_for_label }}">
+                    <i class="fas fa-envelope"></i> E-mail
+                </label>
+                {{ form.email }}
+            </div>
+
+            <div class="form-row">
+                <div class="form-group half">
+                    <label for="{{ form.first_name.id_for_label }}">
+                        <i class="fas fa-user-tag"></i> Имя
+                    </label>
+                    {{ form.first_name }}
+                </div>
+
+                <div class="form-group half">
+                    <label for="{{ form.last_name.id_for_label }}">
+                        <i class="fas fa-user-tag"></i> Фамилия
+                    </label>
+                    {{ form.last_name }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.photo.id_for_label }}">
+                    <i class="fas fa-camera"></i> Фотография
+                </label>
+                {{ form.photo }}
+                {% if user.profile.photo %}
+                    <div class="current-photo">
+                        <img src="{{ user.profile.photo.url }}" alt="Фото" class="photo-preview">
+                        <div class="photo-info">
+                            <p><i class="fas fa-image"></i> Текущее фото загружено</p>
+                            <a href="#" class="change-photo-link" onclick="document.getElementById('id_photo').click(); return false;">
+                                <i class="fas fa-sync-alt"></i> Изменить фото
+                            </a>
+                        </div>
+                    </div>
+                {% else %}
+                    <small class="help-text">Загрузите фотографию (jpg, png, gif)</small>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.date_birth.id_for_label }}">
+                    <i class="fas fa-birthday-cake"></i> Дата рождения
+                </label>
+                {{ form.date_birth }}
+                {% if user.profile.date_birth %}
+                    <small class="help-text success-text">
+                        <i class="fas fa-check-circle"></i> Текущая дата: {{ user.profile.date_birth|date:"d.m.Y" }}
+                    </small>
+                {% else %}
+                    <small class="help-text">Дата не указана</small>
+                {% endif %}
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-save">
+                    <i class="fas fa-save"></i> Сохранить изменения
+                </button>
+                <a href="{% url 'home' %}" class="btn-cancel">
+                    <i class="fas fa-times"></i> Отмена
+                </a>
+            </div>
+        </form>
+
+        <div class="profile-footer">
+            <div class="password-change-link">
+                <a href="{% url 'users:password_change' %}" class="change-password-btn">
+                    <i class="fas fa-key"></i> Сменить пароль
+                </a>
+            </div>
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <span class="stat-value">{{ user.date_joined|date:"d.m.Y" }}</span>
+                    <span class="stat-label">Дата регистрации</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">{{ user.last_login|date:"d.m.Y H:i"|default:"—" }}</span>
+                    <span class="stat-label">Последний вход</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.profile-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 200px);
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #f5f5f5 0%, #FFF9C4 100%);
+}
+
+.profile-card {
+    background: white;
+    border-radius: 24px;
+    padding: 40px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.profile-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(135deg, #FF6B6B 0%, #E53935 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 20px rgba(229,57,53,0.3);
+}
+
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatar-placeholder {
+    font-size: 48px;
+    font-weight: bold;
+    color: white;
+}
+
+.profile-header h2 {
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.profile-role {
+    color: #FF6B6B;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.profile-role i {
+    margin-right: 5px;
+}
+
+/* Форма */
+.profile-form {
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #555;
+    font-size: 14px;
+}
+
+.form-group label i {
+    color: #FF6B6B;
+    width: 18px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #f0f0f0;
+    border-radius: 12px;
+    font-size: 15px;
+    transition: all 0.3s;
+    background: #fafafa;
+}
+
+.form-group input:focus {
+    border-color: #FF6B6B;
+    outline: none;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(255,107,107,0.1);
+}
+
+.form-group input:disabled {
+    background: #f5f5f5;
+    color: #999;
+    cursor: not-allowed;
+}
+
+/* Стили для file input */
+.form-group input[type="file"] {
+    padding: 10px;
+    background: white;
+}
+
+.form-group input[type="file"]:hover {
+    cursor: pointer;
+}
+
+/* Текущее фото */
+.current-photo {
+    margin-top: 15px;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.photo-preview {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #FFD700;
+}
+
+.photo-info {
+    flex: 1;
+}
+
+.photo-info p {
+    margin: 0 0 5px 0;
+    font-size: 13px;
+    color: #666;
+}
+
+.photo-info i {
+    color: #4CAF50;
+}
+
+.change-photo-link {
+    font-size: 12px;
+    color: #FF6B6B;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.change-photo-link:hover {
+    text-decoration: underline;
+}
+
+.help-text {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #999;
+}
+
+.success-text {
+    color: #4CAF50;
+    background: #E8F5E9;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-top: 8px;
+}
+
+.success-text i {
+    margin-right: 5px;
+}
+
+/* Две колонки */
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-group.half {
+    flex: 1;
+}
+
+/* Алerts */
+.alert {
+    padding: 12px 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.alert-success {
+    background: #E8F5E9;
+    color: #2E7D32;
+    border-left: 4px solid #4CAF50;
+}
+
+.alert-error {
+    background: #FFEBEE;
+    color: #C62828;
+    border-left: 4px solid #F44336;
+}
+
+.alert i {
+    font-size: 18px;
+}
+
+/* Кнопки */
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn-save, .btn-cancel {
+    flex: 1;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn-save {
+    background: linear-gradient(135deg, #FF6B6B 0%, #E53935 100%);
+    color: white;
+    border: none;
+}
+
+.btn-save:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(229,57,53,0.3);
+}
+
+.btn-cancel {
+    background: #f0f0f0;
+    color: #666;
+    border: none;
+}
+
+.btn-cancel:hover {
+    background: #e0e0e0;
+    transform: translateY(-2px);
+}
+
+/* Футер профиля */
+.profile-footer {
+    border-top: 1px solid #f0f0f0;
+    padding-top: 20px;
+    margin-top: 20px;
+}
+
+.password-change-link {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.change-password-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    background: #FFF9C4;
+    color: #E53935;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.change-password-btn:hover {
+    background: #FFD700;
+    transform: translateY(-2px);
+}
+
+.profile-stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #E53935;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Адаптивность */
+@media (max-width: 480px) {
+    .profile-card {
+        padding: 25px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .profile-stats {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .profile-avatar {
+        width: 100px;
+        height: 100px;
+    }
+
+    .avatar-placeholder {
+        font-size: 38px;
+    }
+
+    .profile-header h2 {
+        font-size: 24px;
+    }
+
+    .current-photo {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+{% endblock %}

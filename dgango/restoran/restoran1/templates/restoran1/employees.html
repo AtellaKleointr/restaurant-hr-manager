@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% load restoran_tags %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'restoran1/css/employees.css' %}">
+{% endblock %}
+
+{% block content %}
+<main>
+    <section class="page-header">
+        <h1><i class="fas fa-users"></i> Сотрудники</h1>
+        <p>Управление персоналом ресторана</p>
+    </section>
+
+    <aside class="sidebar">
+        {% show_all_professions %}
+    </aside>
+
+    <!-- ФИЛЬТР ПО СТАТУСАМ -->
+    <section class="status-filter-section">
+        <div class="filter-title">
+            <i class="fas fa-filter"></i> Фильтр по статусу:
+        </div>
+        <div class="status-buttons">
+            <a href="{% url 'employees' %}" class="status-btn {% if not selected_status %}active{% endif %}">Все</a>
+            <a href="?status=1" class="status-btn {% if selected_status == '1' %}active{% endif %}">Активен</a>
+            <a href="?status=2" class="status-btn {% if selected_status == '2' %}active{% endif %}">В отпуске</a>
+            <a href="?status=3" class="status-btn {% if selected_status == '3' %}active{% endif %}">Больничный</a>
+            <a href="?status=4" class="status-btn {% if selected_status == '4' %}active{% endif %}">Уволен</a>
+        </div>
+    </section>
+
+    <!-- ФОРМА ПОИСКА -->
+    <form method="get" action="" class="search-form">
+        <input type="hidden" name="status" value="{{ selected_status }}">
+        <input type="text" name="q" placeholder="Поиск по имени или фамилии..." value="{{ search_query }}">
+        <button type="submit"><i class="fas fa-search"></i> Найти</button>
+        {% if search_query or selected_status %}
+            <a href="{% url 'employees' %}" class="reset-btn">Сбросить</a>
+        {% endif %}
+    </form>
+
+    <!-- РЕЗУЛЬТАТЫ ПОИСКА -->
+    {% if search_query %}
+    <div class="search-results-info">
+        Результаты поиска по запросу "{{ search_query }}": найдено {{ employees|length }} сотрудников
+    </div>
+    {% endif %}
+
+    <!-- СПИСОК СОТРУДНИКОВ -->
+    <section class="employees-container">
+        <div class="employees-grid">
+            {% for emp in employees %}
+            <div class="employee-card">
+                <div class="employee-card-header">
+                    <div class="employee-avatar large">{{ emp.avatar|default:emp.name|first }}{{ emp.surname|first }}</div>
+                    <div class="employee-status-indicator" style="background-color:
+                        {% if emp.stat.name == 'Активен' %}#4CAF50
+                        {% elif emp.stat.name == 'В отпуске' %}#FF9800
+                        {% elif emp.stat.name == 'Больничный' %}#9C27B0
+                        {% elif emp.stat.name == 'Уволен' %}#F44336
+                        {% else %}#999{% endif %};">
+                    </div>
+                </div>
+                <div class="employee-card-body">
+                    <h3>{{ emp.name }} {{ emp.surname }}</h3>
+                    <p class="employee-position">{{ emp.job_title }}</p>
+                    <p class="employee-contact"><i class="fas fa-phone"></i> {{ emp.contact }}</p>
+                    <p class="employee-contact"><i class="fas fa-envelope"></i> {{ emp.email }}</p>
+                    {% if emp.stat %}
+                    <p class="employee-status-text">
+                        <i class="fas fa-tag"></i> {{ emp.stat.name }}
+                    </p>
+                    {% endif %}
+                    <div class="employee-stats">
+                        <div class="stat">
+                            <span class="stat-value">{{ emp.change|default:"0" }}</span>
+                            <span class="stat-label">смены</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">{{ emp.attendance|default:"0%" }}</span>
+                            <span class="stat-label">посещаемость</span>
+                        </div>
+                    </div>
+                    <a href="{{ emp.get_absolute_url }}" class="btn-detail">
+                        <i class="fas fa-eye"></i> Подробнее
+                    </a>
+                </div>
+                <div class="employee-card-actions">
+                    <button class="btn-action"><i class="fas fa-eye"></i></button>
+                    <button class="btn-action"><i class="fas fa-edit"></i></button>
+                    <button class="btn-action"><i class="fas fa-calendar-alt"></i></button>
+
+
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state">
+                <i class="fas fa-users-slash"></i>
+                <p>Сотрудники не найдены</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="employee-stats-overview">
+        <h2>Общая статистика персонала</h2>
+        <div class="stats-overview-grid">
+            <div class="overview-card">
+                <h3>{{ total_employees }}</h3>
+                <p>Всего сотрудников</p>
+            </div>
+            <div class="overview-card">
+                <h3>{{ avg_attendance }}%</h3>
+                <p>Средняя посещаемость</p>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% load static %}
+<div class="daily-tip" style="
+    background: linear-gradient(135deg, #FFF9C4 0%, #FFEBEE 100%);
+    border-left: 4px solid {{ tip.color|default:'#FF6B6B' }};
+    border-radius: 8px;
+    padding: 15px;
+    margin: 20px 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+">
+    <div style="display: flex; align-items: center; gap: 15px;">
+        <div style="font-size: 48px;">{{ tip.icon }}</div>
+        <div style="flex: 1;">
+            <h4 style="margin: 0 0 5px 0; color: #E53935;">
+                {{ tip.title }}
+            </h4>
+            <p style="margin: 0; color: #333; font-size: 14px;">
+                {{ tip.content }}
+            </p>
+            <small style="color: #999; margin-top: 8px; display: block;">
+                📅 {{ current_date }}
+            </small>
+        </div>
+    </div>
+</div>

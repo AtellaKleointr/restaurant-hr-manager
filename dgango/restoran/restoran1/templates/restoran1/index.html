@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'restoran1/css/gallery.css' %}">
+<style>
+    .map-section {
+        margin: 40px 0;
+        padding: 20px;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .map-section h2 {
+        text-align: center;
+        color: #E53935;
+        margin-bottom: 20px;
+        font-size: 28px;
+    }
+
+    .map-section h2 i {
+        margin-right: 10px;
+    }
+
+    #map {
+        width: 100%;
+        height: 200px;
+        border-radius: 15px;
+        overflow: hidden;
+        background: #f0f0f0;
+    }
+
+    .address-info {
+        text-align: center;
+        margin-top: 15px;
+        color: #666;
+        font-size: 14px;
+    }
+
+    .address-info i {
+        color: #FF6B6B;
+        margin-right: 5px;
+    }
+
+    .map-loading {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 400px;
+        background: #f0f0f0;
+        border-radius: 15px;
+        color: #999;
+        font-size: 16px;
+    }
+
+    .map-loading i {
+        margin-right: 10px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Добро пожаловать в Restaurant HR</h1>
+            <p>Управление персоналом ресторана</p>
+            <a href="{% url 'employees' %}" class="btn-primary">Перейти к сотрудникам</a>
+        </div>
+    </section>
+
+    <!-- Блок с загруженными фотографиями -->
+    <section class="gallery-section">
+        <h2 class="section-title"><i class="fas fa-images"></i> Галерея</h2>
+
+        <div class="files-grid">
+            {% for file in uploaded_files %}
+            <div class="file-card">
+                <div class="file-preview">
+                    {% if file.file.url|lower|slice:"-3:" == "jpg" or file.file.url|lower|slice:"-4:" == "jpeg" or file.file.url|lower|slice:"-3:" == "png" or file.file.url|lower|slice:"-3:" == "gif" %}
+                        <img src="{{ file.file.url }}" alt="Изображение" class="file-image">
+                    {% else %}
+                        <div class="file-icon">
+                            <i class="fas fa-file"></i>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="file-info">
+                    <p class="file-date">{{ file.uploaded_at|date:"d.m.Y H:i" }}</p>
+                    <a href="{{ file.file.url }}" class="btn-download" download>
+                        <i class="fas fa-download"></i> Скачать
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-gallery">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p>Нет загруженных файлов</p>
+                <a href="{% url 'about' %}" class="btn-primary">Загрузить первый файл</a>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- БЛОК С КАРТОЙ -->
+    <section class="map-section">
+        <h2><i class="fas fa-map-marker-alt"></i> Наш ресторан</h2>
+        <div id="map">
+            <div class="map-loading">
+                <i class="fas fa-spinner fa-pulse"></i> Загрузка карты...
+            </div>
+        </div>
+        <div class="address-info">
+            <i class="fas fa-location-dot"></i> г. Казань, ул. Горького, 19/8
+        </div>
+    </section>
+</main>
+
+<script>
+// Функция загрузки карты (без AJAX, напрямую с ключом)
+function loadMapDirect() {
+    // Проверяем, существует ли уже скрипт
+    if (document.querySelector('script[src*="api-maps.yandex.ru"]')) {
+        initMap();
+        return;
+    }
+
+    var script = document.createElement('script');
+    script.src = 'https://api-maps.yandex.ru/2.1/?apikey=fc06d765-41aa-4076-a22d-92432ada4744&lang=ru_RU';
+    script.onload = function() {
+        ymaps.ready(initMap);
+    };
+    script.onerror = function() {
+        document.getElementById('map').innerHTML = '<div class="map-loading">Ошибка загрузки карты. Проверьте подключение к интернету.</div>';
+    };
+    document.head.appendChild(script);
+}
+
+// Функция инициализации карты
+function initMap() {
+    try {
+        if (typeof ymaps === 'undefined') {
+            document.getElementById('map').innerHTML = '<div class="map-loading">API карт не загрузился</div>';
+            return;
+        }
+
+        var coords = [55.796127, 49.106405];
+
+        var map = new ymaps.Map('map', {
+            center: coords,
+            zoom: 17,
+            controls: ['zoomControl', 'fullscreenControl']
+        });
+
+        var placemark = new ymaps.Placemark(coords, {
+            hintContent: 'Наш ресторан',
+            balloonContent: '<b>🍽️ Ресторан "Вкус & Уют"</b><br>📍 г. Казань, ул. Горького, 19/8<br>📞 +7 (843) 123-45-67'
+        }, {
+            preset: 'islands#redIcon',
+            iconColor: '#E53935'
+        });
+
+        map.geoObjects.add(placemark);
+        console.log('Карта успешно загружена');
+    } catch (error) {
+        console.error('Ошибка:', error);
+        document.getElementById('map').innerHTML = '<div class="map-loading">Ошибка загрузки карты. Попробуйте обновить страницу.</div>';
+    }
+}
+
+// Запускаем загрузку карты после загрузки страницы
+document.addEventListener('DOMContentLoaded', loadMapDirect);
+</script>
+{% endblock %}
